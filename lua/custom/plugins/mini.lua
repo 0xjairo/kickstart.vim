@@ -36,4 +36,15 @@ require('mini.operators').setup {
   },
 }
 
+require('mini.bufremove').setup()
+
+
+vim.keymap.set('n', '<leader>bd', function()
+  require('mini.bufremove').unshow_in_window()
+end, { desc = 'Remove buffer in current window only' })
+
+vim.keymap.set('n', '<leader>bD', function()
+  require('mini.bufremove').delete()
+end, { desc = 'Delete (unload) buffer everywhere' })
+
 --  Check out: https://github.com/echasnovski/mini.nvim
