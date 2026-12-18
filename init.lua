@@ -9,7 +9,9 @@ if vim.g.neovide then
   vim.g.neovide_opacity = 0.94
   -- vim.g.neovide_hide_mouse_when_typing = true
 
-  vim.cmd("cd " .. vim.env.USERPROFILE)
+  if vim.fn.has 'win32' == 1 then
+    vim.cmd("cd " .. vim.env.USERPROFILE)
+  end
 end
 
     require('vim._core.ui2').enable({
@@ -140,7 +142,7 @@ vim.keymap.set('n', ']l', '<cmd>lnext<CR>', { desc = 'Next [l]ocation-list item'
 
 vim.keymap.set('n', '<leader>~', '<cmd>cd %:h<cr>', { desc = 'Change working directory to current file' })
 -- Escape in terminal sends escape sequence
-vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
+-- vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
 
 vim.keymap.set('n', '<leader><tab>', '<cmd>b#<CR>', { desc = 'Previous buffer' })
 
